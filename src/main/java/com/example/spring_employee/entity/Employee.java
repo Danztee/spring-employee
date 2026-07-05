@@ -13,7 +13,7 @@ public class Employee {
     private int id;
 
     @Column(name = "first_name")
-    private String FirstName;
+    private String firstName;
 
     @Column(name = "last_name")
     private String lastName;
@@ -27,7 +27,7 @@ public class Employee {
     }
 
     public Employee(String firstName, String lastName, String email) {
-        FirstName = firstName;
+        firstName = firstName;
         this.lastName = lastName;
         this.email = email;
     }
@@ -45,11 +45,11 @@ public class Employee {
     }
 
     public String getFirstName() {
-        return FirstName;
+        return firstName;
     }
 
     public void setFirstName(String firstName) {
-        FirstName = firstName;
+        firstName = firstName;
     }
 
     public String getLastName() {
@@ -75,7 +75,7 @@ public class Employee {
     public String toString() {
         return "Employee{" +
                 "id=" + id +
-                ", FirstName='" + FirstName + '\'' +
+                ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
                 ", email='" + email + '\'' +
                 '}';

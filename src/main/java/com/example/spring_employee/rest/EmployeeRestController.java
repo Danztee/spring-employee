@@ -1,29 +1,40 @@
 package com.example.spring_employee.rest;
 
-import com.example.spring_employee.dao.EmployeeDAO;
 import com.example.spring_employee.entity.Employee;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.example.spring_employee.service.EmployeeService;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api")
 public class EmployeeRestController {
-    private final EmployeeDAO employeeDAO;
+    private final EmployeeService employeeService;
 
-    //    quick and dirty: inject employee dao
-    public EmployeeRestController(EmployeeDAO theEmployeeDAO) {
-        employeeDAO = theEmployeeDAO;
+    public EmployeeRestController(EmployeeService theEmployeeService) {
+        employeeService = theEmployeeService;
     }
 
-//    expose the "/employees" and return a list of employees
-
+    //    expose the "/employees" and return a list of employees
     @GetMapping("/employees")
     public List<Employee> findAll() {
-        return employeeDAO.findAll();
+        return employeeService.findAll();
     }
 
+    @PostMapping("/employees")
+    public Employee add(@RequestBody Employee theEmployee) {
+        theEmployee.setId(0);
+        return employeeService.save(theEmployee);
+    }
+
+    @PutMapping("/employees")
+    public Employee update(@RequestBody Employee theEmployee) {
+        return employeeService.save(theEmployee);
+    }
+
+    @DeleteMapping("/employees")
+    public void update(int theid) {
+        employeeService.deleteById(theid);
+    }
 
 }
